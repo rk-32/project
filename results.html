@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park Games — Filtered Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#041026,#071225);
+  color: #fff;
+  padding: 20px;
+}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:28px;margin-bottom:8px;text-align:center}
+.table-container{
+  background: #0a2342(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top:20px;
+  overflow-x:auto;
+}
+table{width:100%;border-collapse:collapse}
+th{padding:12px;text-align:left;background:rgba(255,255,255,0.1)}
+td{padding:10px;border-top:1px solid rgba(255,255,255,0.1)}
+.btn{
+  padding:6px 12px;
+  border-radius:8px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(90deg,#43e97b,#38f9d7);
+  color:#0a2342;
+}
+.btn:hover{opacity:0.8}
+.no-data{
+  padding:20px;
+  text-align:center;
+  background:#0a2342(255,255,255,0.05);
+  border-radius:10px;
+  color:#ffd7d7;
+}
+.back{
+  display:block;
+  width:140px;
+  margin:20px auto;
+  padding:10px;
+  text-align:center;
+  border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+}
+.header-btn{
+  display:block;
+  width:120px;
+  margin:0 auto 10px auto;
+  padding:10px;
+  text-align:center;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00ff9d,#ffe500);
+  color:#0a2342;
+  font-weight:600;
+  text-decoration:none;
+}
+.header-btn:hover{opacity:0.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="table.html" class="header-btn">🏠 Home</a>
+  <h1>Filtered Results</h1>
+  <div id="qInfo" style="text-align:center;margin-bottom:10px;"></div>
+  <div class="table-container" id="tableWrapper">
+    <div id="content">Loading…</div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY='parksData';
+const params = new URLSearchParams(window.location.search);
+const q = (params.get('q')||'').trim().toLowerCase();
+document.getElementById('qInfo').textContent = q?'Filtering for: "'+q+'"':'No search term provided';
+
+function matches(row,q){
+  if(!q) return false;
+  return (row['SITE_NAME']||'').toLowerCase().includes(q) || (row['TYPE']||'').toLowerCase().includes(q);
+}
+
+function renderTable(rows){
+  const content=document.getElementById('content');
+  if(!rows.length){
+    content.innerHTML='<div class="no-data">No matching parks or equipment found.</div>';
+    return;
+  }
+  let html='<table><thead><tr><th>Park Name</th><th>Equipment</th><th>X</th><th>Y</th><th>Navigate</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    html+='<tr>';
+    html+='<td>'+r['SITE_NAME']+'</td>';
+    html+='<td>'+r['TYPE']+'</td>';
+    html+='<td>'+r['X']+'</td>';
+    html+='<td>'+r['Y']+'</td>';
+    const park=encodeURIComponent(r['SITE_NAME']);
+    const x=encodeURIComponent(r['X']);
+    const y=encodeURIComponent(r['Y']);
+    html+='<td><button class="btn" onclick="goMap(\''+park+'\','+x+','+y+')">Navigate</button></td>';
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  content.innerHTML=html;
+}
+
+function goMap(park,x,y){
+  const params=new URLSearchParams();
+  params.set('park',park);
+  params.set('x',x);
+  params.set('y',y);
+  window.location.href='map.html?'+params.toString();
+}
+
+// Load data from localStorage
+let data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+const filtered=data.filter(r=>matches(r,q));
+renderTable(filtered);
+</script>
+</body>
+</html>

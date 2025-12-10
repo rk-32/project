@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park Games — Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(#4facfe, #ffe500);
+  color: #fff;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Top Banner */
+.top-adv {
+  width: 100%;
+  height: 180px;
+  object-fit: fill;
+  margin-bottom: 10px;
+}
+
+/* Side Ads */
+.side-adv {
+  position: absolute;
+  top: 200px;
+  width: 330px;
+  height: 550px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.left-adv { left: 10px; }
+.right-adv { right: 10px; }
+
+/* Container */
+.container {
+  width: 95%;
+  max-width: 600px;
+  margin: auto;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 20px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+h1 { margin: 0 0 10px 0; font-size: 32px; font-weight: 700; }
+
+/* Search box */
+input {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 15px;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  color: #0A2342;
+}
+
+/* Help Section */
+#help-section {
+  margin-top: 40px;
+  padding: 25px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  max-width: 350px;  /* smaller */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#help-section input, #help-section textarea {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+}
+
+#help-section button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  background: #00ff9d;
+  color: #0A2342;
+}
+
+/* Bottom Ads */
+.bottom-ads {
+  margin-top: 40px;
+}
+
+.bottom-ads img {
+  width: 1200px;
+  height: 500px;
+  object-fit: cover;
+  gap: 20px;
+}
+/* Home Button */
+.home-btn {
+  position: fixed;
+  top: 120px;
+  left: -230px;
+  right: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ffe500;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100px;
+  margin: auto;
+  z-index: 9;
+}
+.about-us {
+  position: fixed;
+  top: 120px;
+  left: -25px;
+  right: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ffe500;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100px;
+  margin: auto;
+  z-index: 9;
+}
+.fulltable {
+  position: fixed;
+  top: 120px;
+  left: 210px;
+  right: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ffe500;
+  font-weight: bold;
+  cursor: pointer;
+  width: 130px;
+  margin: auto;
+  z-index: 9;
+}
+/* Popup Background */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;   /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Popup Box */
+.popup-content {
+    position: relative;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 90%;
+    max-height: 90%;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Close Button */
+.popup-close {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    color: black;
+}
+
+/* Image */
+.popup-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Smooth animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+
+/* Help Button */
+.help-btn {
+  position: fixed;
+  top: 120px;
+  left: 445px;
+  right: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ffe500;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100px;
+  margin: auto;
+  z-index: 9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Top Banner -->
+<div id="Home-section">
+<img src="Top1.jpeg" class="top-adv">
+</div>
+
+<!-- Side Ads -->
+<img src="adv6.jpeg" class="side-adv left-adv">
+<img src="adv7.jpeg" class="side-adv right-adv">
+
+<!-- HELP BUTTON -->
+<button class="help-btn" onclick="scrollToHelp()">HELP</button>
+<button class="about-us" onclick="scrollToaboutus()">About US</button>
+<button class="fulltable" onclick="scrollToTable()">park search</button>
+<button class="home-btn" onclick="scrollToHome()">Home</button>
+<!-- MAIN CONTAINER -->
+<div class="container">
+  <h1>Park Games</h1>
+  <p>Search by park name or equipment</p>
+
+  <!-- SEARCH + BUTTON IN SAME LINE -->
+  <div style="display:flex; gap:10px;">
+    <input type="text" id="q" placeholder="e.g. Slide, Swing, Trim Trail" style="flex:1;">
+    <button class="btn btn-primary" onclick="goToResults()" style="width:130px;">Search</button>
+  </div>
+
+  <p style="margin-top:15px;font-size:13px;color:#d0dffe;">
+    Contact us: engineeritesh@gmail.com | 08123456789
+  </p>
+</div>
+
+<!-- Popup Container -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span id="popup-close" class="popup-close">&times;</span>
+        <img src="canva design 1.jpeg" alt="Popup Image">
+    </div>
+</div>
+<!-- HELP SECTION -->
+<div id="help-section">
+  <h2>Help & Support</h2>
+
+  <input type="text" placeholder="Enter your name">
+  <textarea rows="4" placeholder="Write your message here..."></textarea>
+  <button>Send</button>
+</div>
+
+<!-- Aboutus SECTION -->
+<div id="aboutus-section">
+  <h2>About US</h2>
+
+  <p>We are dedicated to helping you find the best parks with children's play \<br>
+    equipment in your area. Our mission is to promote outdoor activities and ensure that every \<br>
+    child has access to safe and fun play spaces.</p>
+</div>
+
+
+
+<!-- Bottom Ads -->
+<div class="bottom-ads">
+  <img src="Top.jpeg">
+  <img src="Bottom2.jpeg">
+</div>
+
+<div id="table-section">
+  <h1 style="margin-top:40px;">Full Park Equipment Table</h1>
+</div>
+
+
+<!-- JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+
+<div id="tableWrapper">Loading table…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+const CSV_FILE = 'Childrens_play_equipment.csv';
+
+function loadTable() {
+  fetch(CSV_FILE)
+    .then(response => {
+      if(!response.ok) throw new Error('CSV file not found or path is wrong');
+      return response.text();
+    })
+    .then(text => {
+      const parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
+      if(parsed.data && parsed.data.length) {
+        renderTable(parsed.data);
+      } else {
+        document.getElementById('tableWrapper').innerHTML = 'CSV loaded but no data found.';
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById('tableWrapper').innerHTML = 'Error loading CSV: ' + err.message;
+    });
+}
+
+function renderTable(rows) {
+  const wrapper = document.getElementById('tableWrapper');
+  let html = '<table border="1" style="width:100%; border-collapse: collapse;"><thead><tr>';
+  html += '<th>Park Name</th><th>Equipment</th>'; // Only SITE_NAME & TYPE
+  html += '</tr></thead><tbody>';
+
+  rows.forEach(row => {
+    html += '<tr>';
+    html += `<td>${row['SITE_NAME'] || ''}</td>`;
+    html += `<td>${row['TYPE'] || ''}</td>`;
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  wrapper.innerHTML = html;
+}
+
+window.onload = loadTable;
+</script>
+
+
+<script>
+
+
+function goToResults(){
+  const q = document.getElementById('q').value.trim();
+  window.location.href = 'results.html?q=' + encodeURIComponent(q);
+}
+
+function scrollToTable(){
+  document.getElementById("table-section").scrollIntoView({behavior: "smooth"});
+}
+
+function scrollToHelp(){
+  document.getElementById("help-section").scrollIntoView({behavior: "smooth"});
+}
+
+function scrollToaboutus(){
+  document.getElementById("aboutus-section").scrollIntoView({behavior: "smooth"});
+}
+function scrollToHome(){
+  document.getElementById("Home-section").scrollIntoView({behavior: "smooth"});
+}
+// Show popup immediately
+document.getElementById("popup").style.display = "flex";
+
+// Auto-close after 10 seconds
+setTimeout(() => {
+    document.getElementById("popup").style.display = "none";
+}, 10000);
+
+// Close when clicking X button
+document.getElementById("popup-close").onclick = function () {
+    document.getElementById("popup").style.display = "none";
+};
+
+</script>
+
+</body>
+</html>

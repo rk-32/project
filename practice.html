@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park Games — Search</title>
+</head>
+
+<body>
+<div style="display:flex; gap:10px;">
+    <input type="text" id="q" placeholder="e.g. Slide, Swing, Trim Trail" style="flex:1;">
+    <button class="btn btn-primary" onclick="goToResults()" style="width:130px;">Search</button>
+</div>
+<script>
+function extractCSV(){
+fetch(CSV_FILE)
+    .then(r => r.text())
+    .then(txt => {
+    const parsed = Papa.parse(txt, {header:true, skipEmptyLines:true});
+    if(parsed && parsed.data){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.data));
+        console.log('CSV Loaded:', parsed.data.length);
+    }
+    });
+}
+
+window.onload = extractCSV;
+
+function goToResults(){
+const q = document.getElementById('q').value.trim();
+window.location.href = 'results.html?q=' + encodeURIComponent(q);
+}
+</script>
+</body>
+</html>

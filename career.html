@@ -1,0 +1,124 @@
+<!-- UPDATED HTML WITH TABLE AFTER ABOUT-US SECTION -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park Games — Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* (YOUR SAME CSS ABOVE — NOT REPEATED FOR BREVITY) */
+</style>
+</head>
+<body>
+
+<!-- Top Banner -->
+<div id="Home-section">
+  <img src="adv1.webp" class="top-adv">
+</div>
+
+<!-- Side Ads -->
+<img src="adv4.jpg" class="side-adv left-adv">
+<img src="adv5.jpg" class="side-adv right-adv">
+
+<!-- Buttons -->
+<button class="help-btn" onclick="scrollToHelp()">HELP</button>
+<button class="about-us" onclick="scrollToaboutus()">About US</button>
+<button class="fulltable" onclick="Tables()">Park Search</button>
+<button class="home-btn" onclick="scrollToHome()">Home</button>
+
+<!-- MAIN SEARCH CONTAINER -->
+<div class="container">
+  <h1>Park Games</h1>
+  <p>Search by park name or equipment</p>
+
+  <div style="display:flex; gap:10px;">
+    <input type="text" id="q" placeholder="e.g. Slide, Swing, Trim Trail" style="flex:1;">
+    <button class="btn btn-primary" onclick="goToResults()" style="width:130px;">Search</button>
+  </div>
+
+  <p style="margin-top:15px;font-size:13px;color:#d0dffe;">Contact us: engineeritesh@gmail.com | 08123456789</p>
+</div>
+
+<!-- HELP SECTION -->
+<div id="help-section">
+  <h2>Help & Support</h2>
+  <input type="text" placeholder="Enter your name">
+  <textarea rows="4" placeholder="Write your message here..."></textarea>
+  <button>Send</button>
+</div>
+
+<!-- ABOUT-US SECTION -->
+<div id="aboutus-section">
+  <h2>About Us</h2>
+  <p>
+    We help you find the best parks with children's play equipment in your area.<br>
+    Our mission is to promote outdoor activities and ensure every child has access<br>
+    to safe and fun play spaces.
+  </p>
+</div>
+
+<!-- FULL TABLE SECTION (ALWAYS VISIBLE AFTER ABOUT-US) -->
+<div id="table-section" style="margin-top:40px;">
+  <h2>All Parks & Games</h2>
+  <div id="fullTableWrapper" style="padding:20px; background:rgba(255,255,255,0.1); border-radius:12px; max-width:900px; margin:auto; overflow-x:auto;"></div>
+</div>
+
+<!-- BOTTOM ADS -->
+<div class="bottom-ads">
+  <img src="adv2.webp">
+  <img src="adv3.webp">
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+// Load CSV and display full table
+const CSV_FILE='Childrens_play_equipment.csv';
+
+function loadFullTable(){
+  fetch(CSV_FILE)
+    .then(r=>r.text())
+    .then(txt=>{
+      const parsed=Papa.parse(txt,{header:true, skipEmptyLines:true});
+      if(parsed.data){ renderFullTable(parsed.data); }
+    });
+}
+
+function renderFullTable(rows){
+  const wrap=document.getElementById('fullTableWrapper');
+  let html='<table style="width:100%; border-collapse:collapse;">';
+  html+='<thead><tr>';
+
+  const headers=Object.keys(rows[0]);
+  headers.forEach(h=>{ html+='<th style="border:1px solid #fff; padding:8px;">'+h+'</th>'; });
+
+  html+='</tr></thead><tbody>';
+
+  rows.forEach(r=>{
+    html+='<tr>';
+    headers.forEach(h=>{
+      html+='<td style="border:1px solid #fff; padding:8px;">'+(r[h]||'')+'</td>';
+    });
+    html+='</tr>';
+  });
+
+  html+='</tbody></table>';
+  wrap.innerHTML=html;
+}
+
+// Navigation
+function goToResults(){
+  const q=document.getElementById('q').value.trim();
+  window.location.href='results.html?q='+encodeURIComponent(q);
+}
+function Tables(){ window.location.href='table.html'; }
+function scrollToHelp(){ document.getElementById('help-section').scrollIntoView({behavior:'smooth'}); }
+function scrollToaboutus(){ document.getElementById('aboutus-section').scrollIntoView({behavior:'smooth'}); }
+function scrollToHome(){ document.getElementById('Home-section').scrollIntoView({behavior:'smooth'}); }
+
+window.onload = loadFullTable;
+</script>
+
+</body>
+</html>
